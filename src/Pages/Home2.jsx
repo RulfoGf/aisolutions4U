@@ -13,7 +13,7 @@ const Home2 = () => {
         <div>
             <HeroBanner2
                 subTitle="TechXen Technology & It Solution"
-                title="Empowering Your Digital Journey With TechXen"
+                title="Empowering Your Digital Journey With AISolutions4U"
                 featureList={[
                     "Software Development",
                     "Cloud Solution",
