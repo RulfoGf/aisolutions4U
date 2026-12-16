@@ -40,7 +40,7 @@ export default function Header1({ variant }) {
           <div className="row">
             <div className="col-lg-12">
               <div className="pera">
-                <p><img src="/assets/img/icons/header-top-span.png" alt="" /> Inteligencia artificial, WhatsApp y comercio digital para tu negocio</p>
+                <p><i className="bi bi-graph-up-arrow" aria-hidden="true" style={{ marginRight: 10 }}></i> Te asesoramos y lo implementamos: tecnología que conecta y vende más</p>
               </div>
             </div>
           </div>
