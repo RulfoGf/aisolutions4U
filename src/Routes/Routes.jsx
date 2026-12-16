@@ -41,6 +41,8 @@ import BlogPageDark from "../Pages/BlogPageDark";
 import BlogDetailsLeftDark from "../Pages/BlogDetailsLeftDark";
 import BlogDetailsRightDark from "../Pages/BlogDetailsRightDark";
 import BlogDetailsCenterDark from "../Pages/BlogDetailsCenterDark";
+import AvisoPrivacidad from "../Pages/AvisoPrivacidad";
+import Terminos from "../Pages/Terminos";
 
 
 export const router = createBrowserRouter([
@@ -51,6 +53,22 @@ export const router = createBrowserRouter([
         {
           path: "/",
           element: <Home></Home>,
+        },
+        {
+          path: "/politicadeprivacidad.html",
+          element: <AvisoPrivacidad></AvisoPrivacidad>,
+        },
+        {
+          path: "/terminos.html",
+          element: <Terminos></Terminos>,
+        },
+        {
+          path: "/terminos-y-condiciones",
+          element: <Terminos></Terminos>,
+        },
+        {
+          path: "/aviso-de-privacidad",
+          element: <AvisoPrivacidad></AvisoPrivacidad>,
         },
         {
             path: "/about",

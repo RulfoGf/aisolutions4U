@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 
 const Footer1 = () => {
     return (
@@ -8,44 +7,39 @@ const Footer1 = () => {
                   <div className="col-lg-4 col-md-6 col-12">
                        <div className="single-footer-items footer-logo-area">
                             <div className="footer-logo">
-                              <a href=""><img src="/assets/img/logo/footer-logo1.png" alt="" /></a>
+                              <a href="/"><img src="/assets/img/aisolutions/logo-icono.png" alt="AI Solutions4You" style={{ height: 48, width: "auto" }} /><span style={{ marginLeft: 10, fontWeight: 700, fontSize: 20, color: "#0E0836", verticalAlign: "middle" }}>AI Solutions4You</span></a>
                             </div>
                             <div className="space20"></div>
                             <div className="heading1">
-                              <p>At TechXen IT Solutions, we are dedicated to delivering innovative technology solutions tailored to meet the unique needs of businesses like yours. </p>
+                              <p>Agencia generadora de demanda con herramientas de inteligencia artificial: agentes de IA, WhatsApp, verificación de identidad, tiendas en línea y equipo de cómputo.</p>
                             </div>
                             <ul className="social-icon">
-                                 <li><a href="#"><i className="bi bi-linkedin"></i></a></li>
-                                 <li><a href="#"><i className="bi bi-twitter"></i></a></li>
-                                 <li><a href="#"><i className="bi bi-youtube"></i></a></li>
-                                 <li><a href="#"><i className="bi bi-instagram"></i></a></li>
+                                 <li><a href="https://wa.me/5215652625387" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i className="bi bi-whatsapp"></i></a></li>
                             </ul>
                        </div>
                   </div>
 
                   <div className="col-lg col-md-6 col-12">
                        <div className="single-footer-items">
-                            <h3>Service We Offer</h3>
-
+                            <h3>Servicios</h3>
                             <ul className="menu-list">
-                                 <li><Link to="/service/service-details">Cloud Computing Solution</Link></li>
-                                 <li><Link to="/service/service-details">Cybersecurity & Compliance</Link></li>
-                                 <li><Link to="/service/service-details">Software Development</Link></li>
-                                 <li><Link to="/service/service-details">It Consulting & Support</Link></li>
+                                 <li><a href="/#servicios">Agentes de IA y WhatsApp</a></li>
+                                 <li><a href="/#servicios">Verificación de identidad</a></li>
+                                 <li><a href="/#servicios">Sitios web y tiendas en línea</a></li>
+                                 <li><a href="/tienda/">Equipo de cómputo</a></li>
                             </ul>
                        </div>
                   </div>
 
                   <div className="col-lg col-md-6 col-12">
                        <div className="single-footer-items">
-                            <h3>Useful Links</h3>
-
+                            <h3>Enlaces</h3>
                             <ul className="menu-list">
-                                 <li><Link to="/about">About Us </Link></li>
-                                 <li><Link to="/service">Our Services</Link></li>
-                                 <li><Link to="/blog">Blog & News</Link></li>
-                                 <li><Link to="/project">Project</Link></li>
-                                 <li><Link to="/contact">Contact Us</Link></li>
+                                 <li><a href="/#nosotros">Nosotros</a></li>
+                                 <li><a href="/#metodologia">Cómo trabajamos</a></li>
+                                 <li><a href="/#clientes">Clientes</a></li>
+                                 <li><a href="/tienda/">Tienda</a></li>
+                                 <li><a href="/#contacto">Contacto</a></li>
                             </ul>
                        </div>
                   </div>
@@ -53,49 +47,34 @@ const Footer1 = () => {
 
                   <div className="col-lg-3 col-md-6 col-12">
                        <div className="single-footer-items">
-                            <h3>Contact Us</h3>
-
+                            <h3>Contacto</h3>
                             <div className="contact-box">
                               <div className="icon">
                                 <img src="/assets/img/icons/footer1-icon1.png" alt="" />
                               </div>
                               <div className="pera">
-                                <a href="tel:0500222333">0500 222 333</a>
+                                <a href="https://wa.me/5215652625387" target="_blank" rel="noopener noreferrer">WhatsApp 56 5262 5387</a>
                               </div>
                             </div>
-
-                            <div className="contact-box">
-                              <div className="icon">
-                                <img src="/assets/img/icons/footer1-icon2.png" alt="" />
-                              </div>
-                              <div className="pera">
-                                <a href="tel:0356588547">03 5658 8547</a>
-                              </div>
-                            </div>
-
                             <div className="contact-box">
                               <div className="icon">
                                 <img src="/assets/img/icons/footer1-icon3.png" alt="" />
                               </div>
                               <div className="pera">
-                                <a href="mailto:admin@techxen.org">admin@techxen.org</a>
+                                <a href="mailto:contact@ai-solutions4you.com">contact@ai-solutions4you.com</a>
                               </div>
                             </div>
-
                             <div className="contact-box">
                               <div className="icon">
                                 <img src="/assets/img/icons/footer1-icon4.png" alt="" />
                               </div>
                               <div className="pera">
-                                <a href="mailto:admin@techxen.org">www.techxen.org</a>
+                                <a href="https://www.ai-solutions4you.com">www.ai-solutions4you.com</a>
                               </div>
                             </div>
-
                        </div>
                   </div>
-
              </div>
-
              <div className="space40"></div>
         </div>
 
@@ -104,13 +83,13 @@ const Footer1 = () => {
             <div className="row align-items-center">
               <div className="col-md-5">
                    <div className="coppyright">
-                     <p>Copyright @2024 TechXen.All Rights Reserved</p>
+                     <p>© 2026 AI Solutions4You. Todos los derechos reservados.</p>
                    </div>
               </div>
               <div className="col-md-7">
                    <div className="coppyright right-area">
-                        <a href="#">Terms & Conditions</a>
-                        <a href="#">Privacy Policy</a>
+                        <a href="/terminos.html">Términos y condiciones</a>
+                        <a href="/politicadeprivacidad.html">Aviso de privacidad</a>
                    </div>
               </div>
          </div>

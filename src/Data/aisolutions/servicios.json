@@ -1,0 +1,44 @@
+[
+  {
+    "icon": "/assets/img/icons/service2-icon1.png",
+    "title": "Agentes de IA y WhatsApp",
+    "desc": "Atención y ventas por WhatsApp con agentes de IA sobre respond.io: respuestas al momento, seguimiento de prospectos y cobros desde el chat.",
+    "link": "/#contacto",
+    "addClass": "servcie2-box"
+  },
+  {
+    "icon": "/assets/img/icons/service2-icon2.png",
+    "title": "Verificación de identidad",
+    "desc": "Enrolamiento digital y verificación de identidad con SUMA para dar de alta a tus clientes de forma segura y sin papeleo.",
+    "link": "/#contacto",
+    "addClass": "servcie2-box active"
+  },
+  {
+    "icon": "/assets/img/icons/service2-icon3.png",
+    "title": "Sitios web y tiendas en línea",
+    "desc": "Sitios, landing pages y tiendas con pagos en línea: tarjeta, efectivo en tienda y transferencia SPEI con Openpay.",
+    "link": "/#contacto",
+    "addClass": "servcie2-box"
+  },
+  {
+    "icon": "/assets/img/icons/service2-icon4.png",
+    "title": "Equipo de cómputo",
+    "desc": "Laptops, mini PCs y monitores Lenovo con factura, garantía y pago en línea desde nuestra tienda.",
+    "link": "/tienda/",
+    "addClass": "servcie2-box"
+  },
+  {
+    "icon": "/assets/img/icons/service2-icon5.png",
+    "title": "Estrategia y marketing digital",
+    "desc": "Estrategia de contenido, redes sociales y generación de demanda para convertir a tu audiencia en clientes.",
+    "link": "/#contacto",
+    "addClass": "servcie2-box"
+  },
+  {
+    "icon": "/assets/img/icons/service2-icon6.png",
+    "title": "Automatización con IA",
+    "desc": "Flujos automáticos que conectan tus formularios, tu CRM y llamadas con agentes de voz para dar seguimiento a cada prospecto.",
+    "link": "/#contacto",
+    "addClass": "servcie2-box"
+  }
+]

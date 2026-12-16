@@ -1,0 +1,8 @@
+[
+  { "num": "01", "title": "Estrategia actual", "desc": "Principales impulsores, segmentación actual y estrategia digital, experiencia del cliente y retorno de inversión." },
+  { "num": "02", "title": "Ciclo de vida del cliente", "desc": "Madurar o implementar indicadores tangibles de compra y del período de vida del cliente, y analizar las áreas de oportunidad." },
+  { "num": "03", "title": "Experiencia del cliente", "desc": "Habilitar funciones que agreguen valor a tu marca y que el cliente aprecie, desde facilitar la compra hasta la seguridad en su transacción." },
+  { "num": "04", "title": "Entregas en línea", "desc": "Manejo de inventario, reclamos o devoluciones, días de entrega y precios relacionados." },
+  { "num": "05", "title": "Crecimiento en IT", "desc": "Asegurar la capacidad para dar el servicio en tiempo, forma y de manera económicamente viable. La disponibilidad del sitio mejora la experiencia de compra y el pago seguro." },
+  { "num": "06", "title": "Fuentes de crecimiento", "desc": "Identificar las condiciones de su mercado, valorar sus capacidades, maximizar su ventaja competitiva y desarrollar nuevas fuentes de ingresos." }
+]

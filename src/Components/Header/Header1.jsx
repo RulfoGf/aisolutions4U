@@ -40,7 +40,7 @@ export default function Header1({ variant }) {
           <div className="row">
             <div className="col-lg-12">
               <div className="pera">
-                <p><img src="/assets/img/icons/header-top-span.png" alt="" /> A Professional Technology & It Solution Company Based On World</p>
+                <p><img src="/assets/img/icons/header-top-span.png" alt="" /> Inteligencia artificial, WhatsApp y comercio digital para tu negocio</p>
               </div>
             </div>
           </div>
@@ -52,7 +52,7 @@ export default function Header1({ variant }) {
 
             <div className="cs_main_header_left">
               <Link className="cs_site_branding" to="/">
-                <img src="/assets/img/logo/header-logo1.png" alt="Logo" />
+                <img src="/assets/img/aisolutions/logo-icono.png" alt="AI Solutions4You" style={{ height: 48, width: "auto" }} /><span style={{ marginLeft: 10, fontWeight: 700, fontSize: 20, color: "#0E0836", verticalAlign: "middle" }}>AI Solutions4You</span>
               </Link>
               </div>
 
@@ -79,13 +79,13 @@ export default function Header1({ variant }) {
                         <img src="/assets/img/icons/header1-icon.png" alt="" />
                       </div>
                       <div className="headding">
-                        <p>Make a Call</p>
-                        <a href="tel:124(555)6565">124 (555) 6565</a>
+                        <p>Escríbenos por WhatsApp</p>
+                        <a href="https://wa.me/5215652625387" target="_blank" rel="noopener noreferrer">56 5262 5387</a>
                       </div>
                     </div>
                     <div className="button">
-                    <Link to="/contact" className="theme-btn1" >Get A Quote <span><i className="bi bi-arrow-right"></i>
-                    </span></Link>
+                    <a href="/#contacto" className="theme-btn1" >Pide una llamada <span><i className="bi bi-arrow-right"></i>
+                    </span></a>
                     </div>
                </div>
 
