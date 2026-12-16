@@ -50,3 +50,38 @@
   left: 0;
   right: auto;
 }
+
+/* Nube, integraciones y transformacion digital */
+#nube .nube-item {
+  border-left: 3px solid #A6E92F;
+  padding: 4px 0 4px 16px;
+  margin-bottom: 18px;
+}
+#nube .nube-item p {
+  margin: 6px 0 0;
+}
+#nube .nube-badge {
+  background: #fff;
+  border-radius: 16px;
+  padding: 48px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+}
+#nube .nube-badge img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Encabezado: icono de WhatsApp en el circulo en lugar del telefono */
+.header1-buttons .contact-btn .icon .wa-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #25D366;
+  font-size: 22px;
+  line-height: 1;
+}

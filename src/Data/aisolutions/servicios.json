@@ -40,5 +40,26 @@
     "desc": "Flujos automáticos que conectan tus formularios, tu CRM y llamadas con agentes de voz para dar seguimiento a cada prospecto.",
     "link": "/#contacto",
     "addClass": "servcie2-box"
+  },
+  {
+    "icon": "/assets/img/icons/service2-icon7.png",
+    "title": "Nube con Google Cloud",
+    "desc": "Migramos, operamos y escalamos tus aplicaciones y datos en Google Cloud, con analítica e inteligencia artificial sobre tu propia información.",
+    "link": "/#nube",
+    "addClass": "servcie2-box"
+  },
+  {
+    "icon": "/assets/img/icons/service2-icon8.png",
+    "title": "Integraciones con Meta",
+    "desc": "Expertos en integrar WhatsApp Business Platform, Instagram y Messenger con tu CRM, tu tienda y tus sistemas, incluyendo catálogos y campañas.",
+    "link": "/#nube",
+    "addClass": "servcie2-box"
+  },
+  {
+    "icon": "/assets/img/icons/service2-icon9.png",
+    "title": "Transformación digital",
+    "desc": "Diagnóstico, hoja de ruta e implementación: llevamos tus procesos a herramientas digitales y te acompañamos hasta que den resultados.",
+    "link": "/#nube",
+    "addClass": "servcie2-box"
   }
 ]

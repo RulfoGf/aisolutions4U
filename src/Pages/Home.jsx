@@ -1,6 +1,7 @@
 import HeroBanner2 from "../Components/HeroBanner/HeroBanner2";
 import Nosotros from "../Components/AiSolutions/Nosotros";
 import Servicios from "../Components/AiSolutions/Servicios";
+import Nube from "../Components/AiSolutions/Nube";
 import PorQue from "../Components/AiSolutions/PorQue";
 import Metodologia from "../Components/AiSolutions/Metodologia";
 import Clientes from "../Components/AiSolutions/Clientes";
@@ -15,6 +16,9 @@ const Home = () => {
                 title="Crece tu negocio con herramientas de Inteligencia"
                 featureList={[
                     "Agentes de IA",
+                    "Google Cloud",
+                    "Integraciones con Meta",
+                    "Transformación digital",
                     "WhatsApp",
                     "Verificación de identidad",
                     "Tiendas en línea",
@@ -28,6 +32,7 @@ const Home = () => {
             ></HeroBanner2>
             <Nosotros></Nosotros>
             <Servicios></Servicios>
+            <Nube></Nube>
             <PorQue></PorQue>
             <Metodologia></Metodologia>
             <Clientes></Clientes>

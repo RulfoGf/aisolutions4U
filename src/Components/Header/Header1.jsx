@@ -76,7 +76,7 @@ export default function Header1({ variant }) {
             <div className="header1-buttons">
                     <div className="contact-btn">
                       <div className="icon">
-                        <img src="/assets/img/icons/header1-icon.png" alt="" />
+                        <a href="https://wa.me/5215652625387" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="wa-icono"><i className="bi bi-whatsapp"></i></a>
                       </div>
                       <div className="headding">
                         <p>Escríbenos por WhatsApp</p>
@@ -84,8 +84,7 @@ export default function Header1({ variant }) {
                       </div>
                     </div>
                     <div className="button">
-                    <a href="/#contacto" className="theme-btn1" >Pide una llamada <span><i className="bi bi-arrow-right"></i>
-                    </span></a>
+                    <a href="/#contacto" className="theme-btn2">Pide una llamada <span className="arrow1"><i className="bi bi-arrow-right"></i></span><span className="arrow2"><i className="bi bi-arrow-right"></i></span></a>
                     </div>
                </div>
 
