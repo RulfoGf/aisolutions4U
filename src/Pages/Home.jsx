@@ -19,14 +19,14 @@ const Home = () => {
                     "Google Cloud",
                     "Integraciones con Meta",
                     "Transformación digital",
-                    "WhatsApp",
+                    "WhatsApp API Provider",
                     "Verificación de identidad",
                     "Tiendas en línea",
                     "Equipo de cómputo",
                     "Marketing digital",
                     "Automatización",
                 ]}
-                image1="/assets/img/shapes/hero2-shape1.png"
+                image1="/assets/img/aisolutions/insignia-hero.svg"
                 image2="/assets/img/hero/hero2-main-img1.png"
                 image3="/assets/img/hero/hero2-main-img2.png"
             ></HeroBanner2>

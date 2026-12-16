@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 125" width="125" height="125">
+  <defs>
+    <path id="circulo" d="M62.5,62.5 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/>
+  </defs>
+  <circle cx="62.5" cy="62.5" r="62" fill="#A6E92F"/>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" fill="#0E0836">
+    <textPath href="#circulo" startOffset="0" textLength="298" lengthAdjust="spacing">BUILD A SUCCESS BRAND WITH OUR TEAM, YOUR TEAM ·</textPath>
+  </text>
+</svg>

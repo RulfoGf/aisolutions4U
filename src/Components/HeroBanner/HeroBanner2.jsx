@@ -27,7 +27,7 @@ const HeroBanner2 = ({subTitle,title,featureList,image1,image2,image3}) => {
                                 <img src={image1} alt="" />
                             </div>
                             <div className="shape2">
-                                <Link to="/service"><img src="/assets/img/shapes/hero2-shape2.png" alt="" /></Link>
+                                <a href="/#contacto" aria-label="Contáctanos"><img src="/assets/img/shapes/hero2-shape2.png" alt="" /></a>
                             </div>
                         </div>
                     </div>
