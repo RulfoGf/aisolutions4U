@@ -28,9 +28,9 @@ html, body {
   font-family: var(--tienda-fuente);
   color: var(--tienda-texto);
   background-color: var(--tienda-bg);
-  background-image: url("/tienda/assets/img/fondo-tienda-nuevo.jpg");
+  background-image: linear-gradient(rgba(4, 10, 35, 0.45), rgba(4, 10, 35, 0.45)), url("/tienda/assets/img/fondo-tienda-fibra.jpg");
   background-size: cover;
-  background-position: center bottom;
+  background-position: center;
   background-repeat: no-repeat;
   min-height: 100vh;
   padding: 0 0 4rem; /* antes 70px arriba: espacio para el encabezado fijo del tema anterior */
