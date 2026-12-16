@@ -28,9 +28,9 @@ html, body {
   font-family: var(--tienda-fuente);
   color: var(--tienda-texto);
   background-color: var(--tienda-bg);
-  background-image: url("/tienda/assets/img/fondo-9.jpg");
+  background-image: url("/tienda/assets/img/fondo-tienda-nuevo.jpg");
   background-size: cover;
-  background-position: top center;
+  background-position: center bottom;
   background-repeat: no-repeat;
   min-height: 100vh;
   padding: 0 0 4rem; /* antes 70px arriba: espacio para el encabezado fijo del tema anterior */
@@ -638,4 +638,11 @@ html, body {
 @media (max-width: 860px) {
   .ai-nav { display: none; }
   .ai-header-accion { margin-left: auto; }
+}
+
+/* Fondo del mapa: banda oscura detras de los sellos de pago para que el texto se lea */
+.tienda-footer-confianza {
+  background: rgba(6, 12, 40, 0.72);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
 }
