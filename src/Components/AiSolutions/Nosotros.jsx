@@ -6,13 +6,7 @@ const Nosotros = () => {
               <div className="col-lg-6">
                 <div className="about2-images">
                   <div className="image1" data-aos="zoom-in-right" data-aos-duration="800">
-                    <img src="/assets/img/aisolutions/2.jpg" alt="" />
-                  </div>
-                  <div className="image2 image-anime">
-                    <img src="/assets/img/aisolutions/3.jpg" alt="" />
-                  </div>
-                  <div className="image3" data-aos="zoom-in-left" data-aos-duration="900">
-                    <img src="/assets/img/aisolutions/1.jpg" alt="" />
+                    <img src="/assets/img/aisolutions/nosotros.jpg" alt="Persona trabajando frente a varias pantallas" style={{ width: "100%", borderRadius: 12, objectFit: "cover" }} />
                   </div>
                   <div className="counter-box" data-aos="flip-left" data-aos-duration="700">
                     <h3>+20</h3>
@@ -23,7 +17,7 @@ const Nosotros = () => {
 
               <div className="col-lg-6">
                 <div className="heading2">
-                  <span className="span" data-aos="zoom-in-left" data-aos-duration="700"><img src="/assets/img/icons/span2.png" alt="" /> Sobre nosotros</span>
+                  <span className="span" data-aos="zoom-in-left" data-aos-duration="700"><img src="/assets/img/aisolutions/logo-icono.png" alt="" style={{ height: 22, width: "auto", verticalAlign: "middle" }} /> Sobre nosotros</span>
                   <h2 className="title tg-element-title">Transformamos tu marketing y tu tecnología en valor real para tus clientes</h2>
                   <div className="space16"></div>
                   <p data-aos="fade-up-left" data-aos-duration="700">Somos una agencia generadora de demanda que combina estrategia digital con herramientas de inteligencia artificial. Nos integramos a tu equipo para que tu marca llegue a la audiencia correcta y convierta a las personas interesadas en clientes.</p>

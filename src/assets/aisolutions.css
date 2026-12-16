@@ -24,3 +24,29 @@
   object-fit: contain;
   border-radius: 8px;
 }
+
+/* Nosotros: una sola foto horizontal en lugar del collage de tres imagenes de la plantilla */
+#nosotros .about2-images {
+  height: auto;
+}
+#nosotros .about2-images .image1 {
+  position: relative;
+  top: 0;
+}
+#nosotros .about2-images .counter-box {
+  z-index: 10;
+  top: auto;
+  bottom: -24px;
+  right: 24px;
+}
+
+/* Por que considerarnos: una sola imagen en lugar del collage de la plantilla */
+#por-que .solution-images {
+  height: auto;
+}
+#por-que .solution-images .image1 {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: auto;
+}

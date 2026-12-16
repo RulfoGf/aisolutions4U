@@ -7,7 +7,7 @@ const PorQue = () => {
             <div className="row align-items-center">
               <div className="col-lg-6">
                 <div className="heading2">
-                  <span className="span" data-aos="zoom-in-left" data-aos-duration="700"><img src="/assets/img/icons/span2.png" alt="" /> Tu socio estratégico</span>
+                  <span className="span" data-aos="zoom-in-left" data-aos-duration="700"><img src="/assets/img/aisolutions/logo-icono.png" alt="" style={{ height: 22, width: "auto", verticalAlign: "middle" }} /> Tu socio estratégico</span>
                   <h2 className="title tg-element-title">¿Por qué considerarnos tu socio estratégico?</h2>
                   <div className="space16"></div>
                   {data.map((item, i) => (
@@ -30,13 +30,7 @@ const PorQue = () => {
               <div className="col-lg-6">
                 <div className="solution-images">
                   <div className="image1" data-aos="fade-down-right" data-aos-duration="700">
-                    <img src="/assets/img/aisolutions/portafolio-2.jpg" alt="" />
-                  </div>
-                  <div className="image2">
-                    <img src="/assets/img/aisolutions/portafolio-1.jpg" alt="" />
-                  </div>
-                  <div className="image3" data-aos="fade-down-left" data-aos-duration="700">
-                    <img src="/assets/img/aisolutions/portafolio-3.jpg" alt="" />
+                    <img src="/assets/img/aisolutions/socio-estrategico.jpg" alt="" style={{ width: "100%", borderRadius: 12, objectFit: "cover" }} />
                   </div>
                 </div>
               </div>

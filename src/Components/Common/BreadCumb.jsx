@@ -11,7 +11,7 @@ const BreadCumb = ({Title}) => {
             <div className="main-heading">
               <h1>{Title}</h1>
                 <div className="space16"></div>
-                <span className="span"><img src="/assets/img/icons/span1.png" alt="" /> <Link to="/">Inicio</Link><span className="arrow"><i className="bi bi-chevron-right"></i></span> {Title}</span>
+                <span className="span"><img src="/assets/img/aisolutions/logo-icono.png" alt="" style={{ height: 22, width: "auto", verticalAlign: "middle" }} /> <Link to="/">Inicio</Link><span className="arrow"><i className="bi bi-chevron-right"></i></span> {Title}</span>
             </div>
           </div>
 
