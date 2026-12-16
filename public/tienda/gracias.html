@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estado de tu pedido — AI Solutions4You</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Solutions4You">
+<meta property="og:title" content="Estado de tu pedido — AI Solutions4You">
+<meta property="og:description" content="Consulta el estado de tu pago y los datos de tu pedido.">
+<meta property="og:image" content="https://www.ai-solutions4you.com/tienda/assets/img/fondo-tienda.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:url" content="https://www.ai-solutions4you.com/tienda/gracias.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estado de tu pedido — AI Solutions4You">
+<meta name="twitter:description" content="Consulta el estado de tu pago y los datos de tu pedido.">
+<meta name="twitter:image" content="https://www.ai-solutions4you.com/tienda/assets/img/fondo-tienda.jpg">
+<link rel="stylesheet" href="/tienda/assets/tienda.css">
+<link rel="icon" href="/favicon.png" type="image/png">
+</head>
+<body>
+<div class="tienda-wrap">
+  <header class="ai-header">
+    <div class="ai-header-in">
+      <a class="ai-brand" href="/"><img src="/assets/img/aisolutions/logo-icono.png" alt=""><span>AI Solutions4You</span></a>
+      <nav class="ai-nav" aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/#nosotros">Nosotros</a>
+        <a href="/#servicios">Servicios</a>
+        <a href="/#clientes">Clientes</a>
+        <a href="/tienda/" aria-current="page">Tienda</a>
+        <a href="/#contacto">Contacto</a>
+      </nav>
+      <div class="ai-header-accion">
+        <a href="/tienda/" class="btn-carrito">← Seguir comprando</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="confirmacion" data-contenido>
+    <div class="icono">⏳</div>
+    <h1>Verificando tu pago…</h1>
+    <p>Un momento, estamos confirmando el estado de tu pedido con Openpay.</p>
+  </div>
+
+  <nav class="tienda-footer-links">
+    <a href="/#contacto">Contacto</a>
+    <span aria-hidden="true">·</span>
+    <a href="/politicadeprivacidad.html">Aviso de privacidad</a>
+    <span aria-hidden="true">·</span>
+    <a href="/terminos.html">Términos y condiciones de compra</a>
+  </nav>
+</div>
+
+<!-- Botón flotante de WhatsApp (WhatsApp de ventas) -->
+<a class="boton-whatsapp" href="https://wa.me/5215585816187" target="_blank" rel="noopener" aria-label="Chatea con nosotros por WhatsApp">
+  <img src="/tienda/assets/img/whatsapp-icon.svg" alt="" width="28" height="28">
+</a>
+
+<script>
+  async function verificar() {
+    const params = new URLSearchParams(window.location.search);
+    // Caso normal: nosotros mismos ponemos "orden" en la URL.
+    // Caso 3D Secure: venimos de vuelta del banco sin query params
+    // propios, así que recuperamos el id guardado antes de salir.
+    const chargeId = params.get("orden") || params.get("id") || localStorage.getItem("ultimo_cargo_id");
+    const cont = document.querySelector("[data-contenido]");
+
+    if (!chargeId) {
+      cont.innerHTML = `
+        <div class="icono">⚠️</div>
+        <h1>No encontramos tu pedido</h1>
+        <p>Si realizaste un pago, revisa tu correo o contáctanos con el número de tu tarjeta y fecha.</p>
+        <a class="btn-primario" href="/tienda/" style="display:inline-block;margin-top:1rem;text-decoration:none">Volver a la tienda</a>`;
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/openpay/check-charge?id=${encodeURIComponent(chargeId)}`);
+      const data = await res.json();
+
+      localStorage.removeItem("ultimo_cargo_id");
+
+      const esEfectivo = data.payment_method && data.payment_method.type === "store";
+      const esTransferencia = data.payment_method && data.payment_method.type === "bank_transfer";
+
+      if (res.ok && data.status === "completed") {
+        cont.innerHTML = `
+          <div class="icono">✅</div>
+          <h1>¡Pago confirmado!</h1>
+          <p>Tu pedido <strong>${data.id}</strong> fue aprobado. Te enviaremos los detalles por correo.</p>
+          <a class="btn-primario" href="/" style="display:inline-block;margin-top:1rem;text-decoration:none">Volver al inicio</a>`;
+      } else if (res.ok && data.status === "in_progress" && esEfectivo) {
+        const ref = data.payment_method.reference || "";
+        const barcodeUrl = data.payment_method.barcode_url || "";
+        const reciboUrl = data.recibo_pdf_url || "";
+        cont.innerHTML = `
+          <div class="icono">🏪</div>
+          <h1>Falta pagar en tienda</h1>
+          <ol class="instrucciones-pago">
+            <li>Acude a cualquier tienda aliada dentro de la fecha límite de pago. ¿Quieres saber dónde pagar? Ingresa a <a href="https://www.paynet.com.mx/" target="_blank" rel="noopener">paynet.com.mx</a>.</li>
+            <li>Dile a la persona de caja que realizarás un pago en efectivo Paynet, proporciona el código o número de referencia.
+              <ul style="margin-top:0.4rem">
+                <li>Si no reconoce el código de barras en pantalla, abre el recibo oficial en PDF (botón abajo) y muéstraselo desde ahí — es más nítido y sí lo reconoce el lector.</li>
+              </ul>
+            </li>
+            <li>Antes de pagar verifica que los datos coincidan con los de este recibo de pago.</li>
+            <li>Realiza el pago en efectivo por el total a pagar, este se reflejará al instante.</li>
+            <li>Conserva tu comprobante de pago para cualquier aclaración.</li>
+          </ol>
+          <div class="pago-efectivo-detalle">
+            <div>Referencia de pago</div>
+            <div class="referencia">${ref}</div>
+            ${barcodeUrl ? `<img class="barcode" src="${barcodeUrl}" alt="Código de barras de pago">` : ""}
+            ${reciboUrl ? `<a class="btn-recibo-pdf" href="${reciboUrl}" target="_blank" rel="noopener">📄 Descargar recibo oficial (PDF)</a>` : ""}
+          </div>
+          <p style="margin-top:1rem;font-size:0.85rem;color:var(--tienda-texto-suave)">Tiendas participantes: 7-Eleven, Walmart, Walmart Express, Bodega Aurrera, Sam's Club, Soriana, Circle K, Farmacias del Ahorro, Farmacias Guadalajara, Waldo's, Extra, Kiosko, Más Bodega, MercaDía, SYS Tienda, Pagaqui, Eleczion o City Club. En cuanto se registre el pago te avisaremos por correo.</p>
+          <a class="btn-primario" href="https://www.paynet.com.mx/" target="_blank" rel="noopener" style="display:inline-block;margin-top:1rem;text-decoration:none">📍 Encuentra tu tienda más cercana</a>`;
+      } else if (res.ok && data.status === "in_progress" && esTransferencia) {
+        const pm = data.payment_method;
+        const reciboUrl = data.recibo_pdf_url || "";
+        const filaDato = (etiqueta, valor) =>
+          valor ? `<div class="dato-transferencia"><span>${etiqueta}</span><strong>${valor}</strong></div>` : "";
+        cont.innerHTML = `
+          <div class="icono">🏦</div>
+          <h1>Falta completar tu transferencia</h1>
+          <p>Te enviamos estos datos también por correo. Transfiere el monto exacto desde tu banca en línea. En cuanto el banco registre el pago te avisaremos por correo (normalmente el mismo día hábil).</p>
+          <div class="pago-efectivo-detalle">
+            ${filaDato("Banco", pm.bank)}
+            ${filaDato("CLABE", pm.clabe)}
+            ${filaDato("Convenio (BBVA)", pm.agreement)}
+            ${filaDato("Referencia / concepto", pm.name)}
+            ${reciboUrl ? `<a class="btn-recibo-pdf" href="${reciboUrl}" target="_blank" rel="noopener">📄 Descargar recibo oficial (PDF)</a>` : ""}
+          </div>`;
+      } else if (res.ok && data.status === "in_progress") {
+        cont.innerHTML = `
+          <div class="icono">⏳</div>
+          <h1>Tu pago sigue en proceso</h1>
+          <p>Esto puede tardar unos minutos. Te avisaremos por correo en cuanto se confirme.</p>`;
+      } else {
+        cont.innerHTML = `
+          <div class="icono">❌</div>
+          <h1>El pago no se completó</h1>
+          <p>${(data && data.error) || "La transacción fue rechazada o cancelada."}</p>
+          <a class="btn-primario" href="/tienda/checkout.html" style="display:inline-block;margin-top:1rem;text-decoration:none">Intentar de nuevo</a>`;
+      }
+    } catch (e) {
+      cont.innerHTML = `
+        <div class="icono">⚠️</div>
+        <h1>No pudimos verificar el pago</h1>
+        <p>Contáctanos indicando la hora de tu compra para confirmar manualmente.</p>`;
+    }
+  }
+  verificar();
+</script>
+
+</body>
+</html>

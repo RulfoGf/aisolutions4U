@@ -85,3 +85,18 @@
   font-size: 22px;
   line-height: 1;
 }
+
+/* Contacto: aire entre los botones y el pie de pagina blanco */
+#contacto {
+  padding-bottom: 100px;
+}
+@media (max-width: 767px) {
+  #contacto {
+    padding-bottom: 60px;
+  }
+}
+/* Los iconos de WhatsApp y correo se muestran derechos (la plantilla gira la flecha) */
+#contacto .theme-btn2 span i {
+  display: inline-block;
+  transform: rotate(45deg);
+}

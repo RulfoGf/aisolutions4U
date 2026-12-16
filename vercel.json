@@ -1,5 +1,11 @@
 {
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "public/data/**"
+    }
+  },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/p/:id", "destination": "/api/producto?id=:id" },
+    { "source": "/((?!api/|tienda/).*)", "destination": "/index.html" }
   ]
 }

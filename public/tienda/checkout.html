@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pago seguro — AI Solutions4You</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Solutions4You">
+<meta property="og:title" content="Pago seguro — AI Solutions4You">
+<meta property="og:description" content="Completa tu compra de forma segura con Openpay: tarjeta, transferencia SPEI o pago en tienda.">
+<meta property="og:image" content="https://www.ai-solutions4you.com/tienda/assets/img/fondo-tienda.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:url" content="https://www.ai-solutions4you.com/tienda/checkout.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pago seguro — AI Solutions4You">
+<meta name="twitter:description" content="Completa tu compra de forma segura con Openpay: tarjeta, transferencia SPEI o pago en tienda.">
+<meta name="twitter:image" content="https://www.ai-solutions4you.com/tienda/assets/img/fondo-tienda.jpg">
+<link rel="stylesheet" href="/tienda/assets/tienda.css">
+<link rel="icon" href="/favicon.png" type="image/png">
+<script src="https://resources.openpay.mx/lib/openpay-js/1.2.38/openpay.v1.min.js"></script>
+<script src="https://resources.openpay.mx/lib/openpay-data-js/1.2.38/openpay-data.v1.min.js"></script>
+</head>
+<body>
+<div class="tienda-wrap">
+  <header class="ai-header">
+    <div class="ai-header-in">
+      <a class="ai-brand" href="/"><img src="/assets/img/aisolutions/logo-icono.png" alt=""><span>AI Solutions4You</span></a>
+      <nav class="ai-nav" aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/#nosotros">Nosotros</a>
+        <a href="/#servicios">Servicios</a>
+        <a href="/#clientes">Clientes</a>
+        <a href="/tienda/" aria-current="page">Tienda</a>
+        <a href="/#contacto">Contacto</a>
+      </nav>
+      <div class="ai-header-accion">
+        <a href="/tienda/" class="btn-carrito">← Seguir comprando</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="checkout-wrap">
+    <section class="panel">
+      <h2>Datos de pago</h2>
+      <div class="mensaje-error" data-error></div>
+
+      <div class="metodo-pago-selector" role="radiogroup" aria-label="Método de pago">
+        <label class="metodo-pago-opcion">
+          <input type="radio" name="metodoPago" value="tarjeta" checked>
+          💳 Tarjeta
+        </label>
+        <label class="metodo-pago-opcion">
+          <input type="radio" name="metodoPago" value="efectivo">
+          🏪 Efectivo (7-Eleven y más)
+        </label>
+        <label class="metodo-pago-opcion">
+          <input type="radio" name="metodoPago" value="transferencia">
+          🏦 Transferencia (SPEI)
+        </label>
+      </div>
+
+      <form id="form-pago" novalidate>
+        <input type="hidden" id="deviceIdHiddenFieldName" name="deviceIdHiddenFieldName">
+        <div class="campo">
+          <label>Nombre completo</label>
+          <input type="text" name="nombre" data-openpay-card="holder_name" required>
+        </div>
+        <div class="campo">
+          <label>Correo electrónico</label>
+          <input type="email" id="cliente-email" required>
+        </div>
+        <div class="campo">
+          <label>Teléfono</label>
+          <input type="tel" id="cliente-telefono" required>
+        </div>
+
+        <div data-campos-tarjeta>
+          <div class="campo">
+            <label>Número de tarjeta</label>
+            <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="cc-number" maxlength="16"
+                   data-openpay-card="card_number" required>
+          </div>
+          <div class="campo-fila">
+            <div class="campo">
+              <label>Mes de expiración (MM)</label>
+              <input type="text" inputmode="numeric" maxlength="2" placeholder="MM"
+                     data-openpay-card="expiration_month" required>
+            </div>
+            <div class="campo">
+              <label>Año de expiración (AA)</label>
+              <input type="text" inputmode="numeric" maxlength="2" placeholder="AA"
+                     data-openpay-card="expiration_year" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label>CVV</label>
+            <input type="text" inputmode="numeric" maxlength="4" style="max-width:120px"
+                   data-openpay-card="cvv2" required>
+          </div>
+        </div>
+
+        <div class="aviso-efectivo" data-aviso-efectivo style="display:none">
+          🏪 Al continuar generamos una referencia de pago y te la enviaremos también por correo. Paga en efectivo con el código de barras o la referencia en cualquiera de estas tiendas:
+          <div class="grid-bancos" style="margin:0.75rem 0">
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/7eleven.png" alt="7-Eleven"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/walmart.png" alt="Walmart"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/walmart-express.png" alt="Walmart Express"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/bodega-aurrera.png" alt="Bodega Aurrera"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/sams-club.png" alt="Sam's Club"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/soriana.png" alt="Soriana"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/circle-k.png" alt="Circle K"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/farmacias-del-ahorro.png" alt="Farmacias del Ahorro"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/farmacias-guadalajara.png" alt="Farmacias Guadalajara"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/waldos.png" alt="Waldo's"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/extra.png" alt="Extra"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/kiosko.png" alt="Kiosko"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/mas-bodega.png" alt="Más Bodega"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/mercadia.png" alt="MercaDía"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/sys-tienda.png" alt="SYS Tienda"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/pagaqui.png" alt="Pagaqui"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/eleczion.png" alt="Eleczion"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/cadenas/city-club.png" alt="City Club"></span>
+          </div>
+          <a href="https://www.paynet.com.mx/" target="_blank" rel="noopener" style="display:inline-block;font-size:0.8rem;font-weight:600;color:var(--tienda-acento);text-decoration:none">📍 Encuentra tu tienda más cercana</a>
+        </div>
+
+        <div class="aviso-efectivo" data-aviso-transferencia style="display:none">
+          <img src="/tienda/assets/img/pagos/spei.png" alt="SPEI — Sistema de Pagos Electrónicos Interbancarios" style="height:26px;display:block;margin-bottom:0.6rem">
+          🏦 Al continuar generamos los datos de tu transferencia (CLABE, banco y referencia) y te los enviaremos también por correo. Tu pedido queda confirmado en cuanto el banco registre el pago (normalmente el mismo día hábil).
+        </div>
+
+        <button type="submit" class="btn-primario" style="width:100%" data-btn-pagar>
+          Pagar
+        </button>
+        <div class="candado" data-candado-tarjeta>🔒 Tus datos de tarjeta se envían directo a Openpay; este sitio no los almacena.</div>
+      </form>
+    </section>
+
+    <aside class="panel" data-resumen>
+      <h2>Resumen del pedido</h2>
+      <div data-resumen-items></div>
+      <div class="resumen-total">
+        <span>Subtotal</span>
+        <span data-resumen-subtotal>$0.00</span>
+      </div>
+      <div class="resumen-total">
+        <span>IVA (16%)</span>
+        <span data-resumen-iva>$0.00</span>
+      </div>
+      <div class="resumen-total total-final">
+        <span>Total a pagar</span>
+        <span data-resumen-total>$0.00</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="tienda-footer-confianza">
+    <div class="confianza-item">
+      <img class="logo-openpay" src="/tienda/assets/img/pagos/openpay-logo-blanco.png" alt="Openpay by BBVA">
+      <p>🔒 Pagos procesados de forma segura por Openpay. Tus datos de tarjeta se envían directo a Openpay; este sitio nunca los almacena. Conexión protegida con certificado SSL/TLS.</p>
+    </div>
+    <div class="marcas-tarjetas">
+      <img src="/tienda/assets/img/pagos/visa.png" alt="Visa">
+      <img src="/tienda/assets/img/pagos/mastercard.png" alt="Mastercard">
+      <img src="/tienda/assets/img/pagos/american-express.png" alt="American Express">
+      <img src="/tienda/assets/img/pagos/carnet.png" alt="Carnet">
+      <img class="sello-efectivo" src="/tienda/assets/img/pagos/sello-pago-efectivo.png" alt="Compras en línea, pagas en efectivo">
+    </div>
+  </footer>
+
+  <div class="tienda-footer-bancos">
+    <p class="titulo-bancos">Aceptamos tarjetas de:</p>
+    <div class="grid-bancos">
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/bbva.png" alt="BBVA"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/santander.png" alt="Santander"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/citibanamex.png" alt="Citibanamex"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/banorte.png" alt="Banorte"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/hsbc.png" alt="HSBC"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/scotiabank.png" alt="Scotiabank"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/banco-azteca.png" alt="Banco Azteca"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/inbursa.png" alt="Inbursa"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/banregio.png" alt="BanRegio"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/invex.png" alt="Invex"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/afirme.png" alt="Afirme"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/ixe.png" alt="Ixe"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/bancos/monex.png" alt="Monex"></span>
+    </div>
+  </div>
+
+  <div class="tienda-footer-bancos">
+    <p class="titulo-bancos">
+      <span style="display:inline-block;background:var(--tienda-acento);color:#fff;font-size:0.68rem;font-weight:700;letter-spacing:0.03em;padding:0.15rem 0.5rem;border-radius:999px;margin-right:0.5rem;vertical-align:middle">PRÓXIMAMENTE</span>
+      Meses sin intereses con
+    </p>
+    <div class="grid-bancos">
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/msi/bancoppel.png" alt="BanCoppel"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/msi/didi.png" alt="DiDi"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/msi/mercadopago.png" alt="Mercado Pago"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/msi/nu.png" alt="Nu"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/msi/platacard.png" alt="Plata Card"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/msi/stori.png" alt="Stori"></span>
+      <span class="chip-banco"><img src="/tienda/assets/img/pagos/msi/uala.png" alt="Ualá"></span>
+    </div>
+    <p style="text-align:center;font-size:0.72rem;color:var(--tienda-texto-suave);margin:0.6rem 0 0">Por ahora el pago con tarjeta se cobra en una sola exhibición.</p>
+  </div>
+
+  <nav class="tienda-footer-links">
+    <a href="/#contacto">Contacto</a>
+    <span aria-hidden="true">·</span>
+    <a href="/politicadeprivacidad.html">Aviso de privacidad</a>
+    <span aria-hidden="true">·</span>
+    <a href="/terminos.html">Términos y condiciones de compra</a>
+  </nav>
+</div>
+
+<!-- Botón flotante de WhatsApp (WhatsApp de ventas) -->
+<a class="boton-whatsapp" href="https://wa.me/5215585816187" target="_blank" rel="noopener" aria-label="Chatea con nosotros por WhatsApp">
+  <img src="/tienda/assets/img/whatsapp-icon.svg" alt="" width="28" height="28">
+</a>
+
+<script src="/tienda/assets/carrito.js"></script>
+<script src="/tienda/assets/config.js"></script>
+<script src="/tienda/assets/checkout.js"></script>
+
+</body>
+</html>
