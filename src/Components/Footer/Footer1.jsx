@@ -53,7 +53,15 @@ const Footer1 = () => {
                                 <img src="/assets/img/icons/footer1-icon1.png" alt="" />
                               </div>
                               <div className="pera">
-                                <a href="https://wa.me/5215652625387" target="_blank" rel="noopener noreferrer">WhatsApp 56 5262 5387</a>
+                                <a href="https://wa.me/5215652625387" target="_blank" rel="noopener noreferrer">WhatsApp comercial: 56 5262 5387</a>
+                              </div>
+                            </div>
+                            <div className="contact-box">
+                              <div className="icon">
+                                <img src="/assets/img/icons/footer1-icon2.png" alt="" />
+                              </div>
+                              <div className="pera">
+                                <a href="tel:+525585816187">Teléfono del negocio: <span style={{ whiteSpace: "nowrap" }}>+52 55 8581 6187</span></a>
                               </div>
                             </div>
                             <div className="contact-box">
@@ -62,14 +70,6 @@ const Footer1 = () => {
                               </div>
                               <div className="pera">
                                 <a href="mailto:contact@ai-solutions4you.com">contact@ai-solutions4you.com</a>
-                              </div>
-                            </div>
-                            <div className="contact-box">
-                              <div className="icon">
-                                <img src="/assets/img/icons/footer1-icon4.png" alt="" />
-                              </div>
-                              <div className="pera">
-                                <a href="https://www.ai-solutions4you.com">www.ai-solutions4you.com</a>
                               </div>
                             </div>
                        </div>
