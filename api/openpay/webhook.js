@@ -49,6 +49,12 @@ module.exports = async (req, res) => {
 
   console.log("Webhook de Openpay recibido:", evento.type, chargeId);
 
+  // Al registrar el webhook, Openpay manda un evento "verification" con un
+  // código que hay que capturar en el dashboard. Lo dejamos en los logs.
+  if (evento.type === "verification") {
+    console.log("Código de verificación del webhook:", evento.verification_code);
+  }
+
   // IMPORTANTE: en Vercel (serverless) la función puede congelarse justo
   // después de responder, así que hay que esperar (await) todo el trabajo
   // asíncrono --- consultar el cargo y mandar el correo --- ANTES de
