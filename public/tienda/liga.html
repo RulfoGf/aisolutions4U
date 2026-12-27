@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Generar liga de pago — AI Solutions4You</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2">
+<link rel="shortcut icon" href="/favicon.ico?v=2">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0E0836;color:#fff;min-height:100vh;display:flex;justify-content:center;padding:32px 16px}
+  .caja{width:100%;max-width:520px;background:#16181f;border-radius:16px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  h1{margin:0 0 4px;font-size:24px} .sub{margin:0 0 20px;color:#b9b6d3;font-size:14px}
+  label{display:block;font-size:14px;margin:14px 0 6px;color:#ddd}
+  input,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #2c2f3a;background:#0d0f14;color:#fff;font-size:15px}
+  textarea{min-height:70px;resize:vertical}
+  .fila{display:flex;gap:12px}.fila>div{flex:1}
+  .check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:#ddd}.check input{width:auto}
+  button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
+  .principal{background:#A6E92F;color:#0E0836}.principal:disabled{opacity:.6;cursor:wait}
+  .error{margin-top:16px;padding:12px;border-radius:8px;background:#3a1418;border:1px solid #a33;color:#ffb3b3;display:none}
+  .resultado{margin-top:22px;padding:16px;border-radius:10px;background:#0d0f14;border:1px solid #2c2f3a;display:none}
+  .resultado a{color:#A6E92F;word-break:break-all}
+  .aviso{font-size:13px;color:#ffd27a;margin-top:6px}
+  .botones{display:flex;gap:10px}.botones button{margin-top:12px}
+  .wa{background:#25D366;color:#fff}.copiar{background:#4f7cff;color:#fff}
+</style>
+</head>
+<body>
+<div class="caja">
+  <h1>Generar liga de pago</h1>
+  <p class="sub">Openpay · el cliente paga con tarjeta, en tienda o por transferencia.</p>
+
+  <form id="forma">
+    <label for="clave">Clave de acceso</label>
+    <input id="clave" type="password" required autocomplete="current-password">
+
+    <div class="fila">
+      <div><label for="monto">Monto (MXN, IVA incluido)</label>
+        <input id="monto" type="number" min="1" step="0.01" required></div>
+      <div><label for="dias">Vigencia (días)</label>
+        <input id="dias" type="number" min="1" max="30" value="3"></div>
+    </div>
+
+    <label for="descripcion">Concepto</label>
+    <textarea id="descripcion" required placeholder="Ej. Anticipo implementación Agente IA"></textarea>
+
+    <label for="nombre">Nombre del cliente</label>
+    <input id="nombre" required>
+
+    <div class="fila">
+      <div><label for="email">Correo</label><input id="email" type="email" required></div>
+      <div><label for="telefono">WhatsApp (10 dígitos)</label><input id="telefono" inputmode="tel"></div>
+    </div>
+
+    <label class="check"><input id="enviarCorreo" type="checkbox"> Que Openpay también le mande la liga por correo</label>
+
+    <button class="principal" id="generar" type="submit">Generar liga</button>
+  </form>
+
+  <div class="error" id="error"></div>
+
+  <div class="resultado" id="resultado">
+    <div><strong>Liga lista:</strong></div>
+    <a id="liga" href="#" target="_blank" rel="noopener"></a>
+    <div id="detalle" style="margin-top:8px;font-size:14px;color:#b9b6d3"></div>
+    <div class="aviso" id="avisoSandbox" style="display:none">Modo pruebas (sandbox): esta liga no hace cobros reales.</div>
+    <div class="botones">
+      <button class="copiar" id="copiar" type="button">Copiar mensaje</button>
+      <button class="wa" id="whatsapp" type="button">Enviar por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  try { $("clave").value = sessionStorage.getItem("clave_ligas") || ""; } catch (e) {}
+  let mensaje = "";
+
+  $("forma").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("error").style.display = "none";
+    $("resultado").style.display = "none";
+    $("generar").disabled = true;
+    $("generar").textContent = "Generando…";
+    try {
+      const r = await fetch("/api/openpay/crear-liga", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-clave": $("clave").value },
+        body: JSON.stringify({
+          monto: $("monto").value,
+          dias: $("dias").value,
+          descripcion: $("descripcion").value,
+          nombre: $("nombre").value,
+          email: $("email").value,
+          telefono: $("telefono").value,
+          enviarCorreo: $("enviarCorreo").checked,
+        }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "No se pudo generar la liga.");
+      try { sessionStorage.setItem("clave_ligas", $("clave").value); } catch (e) {}
+
+      const monto = Number(d.monto).toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+      $("liga").href = d.liga;
+      $("liga").textContent = d.liga;
+      $("detalle").textContent = `${monto} · vence ${d.vence} · orden ${d.orderId}`;
+      $("avisoSandbox").style.display = d.sandbox ? "block" : "none";
+      const nombre = $("nombre").value.trim().split(/\s+/)[0];
+      mensaje = `Hola ${nombre}, te comparto la liga para tu pago de ${monto} por "${$("descripcion").value.trim()}". ` +
+        `Puedes pagar con tarjeta, en efectivo en tiendas o por transferencia:\n${d.liga}\n\n` +
+        `La liga vence el ${d.vence}. Cualquier duda, aquí estoy. — AI Solutions4You`;
+      $("resultado").style.display = "block";
+    } catch (err) {
+      $("error").textContent = err.message;
+      $("error").style.display = "block";
+    } finally {
+      $("generar").disabled = false;
+      $("generar").textContent = "Generar liga";
+    }
+  });
+
+  $("copiar").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(mensaje); $("copiar").textContent = "¡Copiado!"; }
+    catch (e) { prompt("Copia el mensaje:", mensaje); }
+    setTimeout(() => ($("copiar").textContent = "Copiar mensaje"), 2000);
+  });
+
+  $("whatsapp").addEventListener("click", () => {
+    let tel = $("telefono").value.replace(/\D/g, "").slice(-10);
+    const destino = tel.length === 10 ? `https://wa.me/52${tel}` : "https://wa.me/";
+    window.open(`${destino}?text=${encodeURIComponent(mensaje)}`, "_blank");
+  });
+</script>
+</body>
+</html>
